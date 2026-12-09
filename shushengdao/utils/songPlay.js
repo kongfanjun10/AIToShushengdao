@@ -106,14 +106,14 @@ function destroyAudio(page) {
 }
 
 /** 跟唱：整段连续播（第一行开头 → 最后一行结尾），按真实时间高亮 */
-function playAll(page) {
+function playAll(page, start) {
   const song = songOf(page);
   const lines = linesOf(page);
   if (!song.audio || !song.audio.src || !lines.length) return false;
   const ctx = makeAudio(page);
   if (!ctx) return false;
   const token = page._songToken;
-  const from = lines[0].t0;
+  const from = lines[start].t0;
   const to = lines[lines.length - 1].t1;
   let lastLine = -1;
   let started = false;
@@ -126,11 +126,12 @@ function playAll(page) {
     }
   };
 
+  ctx.startTime = lines[start].t0;
   ctx.src = song.audio.src;
   applyRate();
   ctx.onCanplay(() => {
     applyRate();
-    if (started) return;
+    if (started || token !== page._songToken) return;
     started = true;
     try {
       ctx.seek(Math.max(0, from - 0.05));
@@ -166,23 +167,24 @@ function playAll(page) {
     destroyAudio(page);
     // 音频放不了：退回 TTS 逐句朗读，功能不断
     page.setData({ songMode: "read", songLine: -1, songSyl: -1 });
-    readAt(page, 0);
+    readAt(page, Math.max(start, lastLine));
   });
-  startPos(page);
-  page.setData({ songPlaying: true, songLine: -1, songSyl: -1 });
+  setPos(page, lines[start].t0);
+  page.setData({ songPlaying: true, songLine: start, songSyl: -1 });
+  view.follow(page, start);
   ctx.play(); // 先 play 触发加载，onCanplay 里再 seek 到开头
   return true;
 }
 
 /** 朗读：真人原声逐句播，句间留停顿 */
-function readVoice(page) {
+function readVoice(page, start) {
   const song = songOf(page);
   const lines = linesOf(page);
   if (!song.audio || !song.audio.src || !lines.length) return false;
   const ctx = makeAudio(page);
   if (!ctx) return false;
   const token = page._songToken;
-  let idx = 0;
+  let idx = start;
   let started = false;
   let waiting = false;
 
@@ -214,11 +216,12 @@ function readVoice(page) {
     ctx.play();
   };
 
+  ctx.startTime = lines[start].t0;
   ctx.src = song.audio.src;
   applyRate();
   ctx.onCanplay(() => {
     applyRate();
-    if (started) return;
+    if (started || token !== page._songToken) return;
     started = true;
     step();
   });
@@ -253,10 +256,11 @@ function readVoice(page) {
     if (token !== page._songToken) return;
     destroyAudio(page);
     page.setData({ songPlaying: false, songSyl: -1, songMode: "read" });
-    readAt(page, 0);
+    readAt(page, idx);
   });
-  startPos(page);
-  page.setData({ songPlaying: true, songLine: -1, songSyl: -1 });
+  setPos(page, lines[start].t0);
+  page.setData({ songPlaying: true, songLine: start, songSyl: -1 });
+  view.follow(page, start);
   ctx.play(); // 触发加载，onCanplay 里从第一句开始
   return true;
 }
@@ -282,7 +286,7 @@ function playOne(page, idx) {
   page.setData({ songPlaying: true, songLine: idx, songSyl: -1 });
   view.follow(page, idx);
   ctx.onCanplay(() => {
-    if (started) return;
+    if (started || token !== page._songToken) return;
     started = true;
     try {
       ctx.playbackRate = playRate(page);
@@ -397,18 +401,21 @@ function toggle(page) {
     stop(page);
     return;
   }
+  playFrom(page, 0);
+}
+
+function playFrom(page, start) {
   const lines = linesOf(page);
-  if (!lines.length) return;
+  if (!lines[start]) return;
   stop(page);
-  page._songToken = (page._songToken || 0) + 1;
   if (page.data.songMode === "sing") {
-    if (!playAll(page)) {
+    if (!playAll(page, start)) {
       // 没有音频能力：降级为 TTS 朗读，功能不丢
       page.setData({ songMode: "read" });
-      readAt(page, 0);
+      readAt(page, start);
     }
-  } else if (!readVoice(page)) {
-    readAt(page, 0);
+  } else if (!readVoice(page, start)) {
+    readAt(page, start);
   }
 }
 
@@ -429,4 +436,4 @@ function pickMode(page, mode) {
   page.setData({ songMode: mode });
 }
 
-module.exports = { toggle, speakOne, stop, pickMode, GAP };
+module.exports = { playFrom, toggle, speakOne, stop, pickMode, GAP };

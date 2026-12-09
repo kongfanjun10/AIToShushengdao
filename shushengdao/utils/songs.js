@@ -11,10 +11,7 @@
  *   start —— 该行在整首歌里的起始序号（decorate 自动算）
  *
  * 拼音歌：真人童声拼音口诀（2 分 12 秒）。
- *   时间轴用 tools/song-align.js 对录音做「人声频段能量 + 停顿块」分析后逐行校准：
- *   边界全部落在录音里的真实停顿上（首尾相接，不再有高亮空档），
- *   每行带 kind 区分：lead=首音（开场领唱）、read=读行（拼音念读串）、sing=跟唱（乐句）。
- *   120.3s~128.6s 是结尾重复句（歌词与上一句相同）。
+ *   每行按《拼音歌-确认稿.lrc》起唱时间切分，末行持续到录音结束。
  * 英文歌：真人童声 ABC 字母歌（老版本结尾 "X Y Z now you see, I can say my A B C"）。
  *   整首录音唱了 4 遍，跟唱取第一遍 8.33s~30.88s（开头 8 秒是讲解口播）；
  *   第一遍 6 个乐句，每句 8 拍，按拍均匀切分（22.55s / 6）。
@@ -26,29 +23,49 @@ const PINYIN_SONG = {
   title: "拼音歌",
   sub: "真人童声口诀：声母、韵母、整体认读全都有",
   audio: { src: "/pkgLearn/sounds/songs/pinyin_song.mp3" },
-  tip: "点「跟唱」听整首；点「朗读」一句一句慢慢听；点歌词里任意一句，只唱（读）那一句。",
+  tip: "点「跟唱」听整首；点「朗读」一句一句慢慢听；点一句歌词，或把歌词拖到中间，就从那句接着往下播。",
   lines: [
-    /* —— 首音：开场领唱两句（慢速、拖长音）—— */
-    { kind: "lead", text: "拼音家族全到齐，声母韵母别着急", t0: 1.25, t1: 11.25 },
-    { kind: "lead", text: "整体认读排整齐，跟着节奏慢慢哩", t0: 11.25, t1: 15.7 },
-    /* —— 读行：拼音念读段，七个真实停顿块各占一行 —— */
-    { kind: "read", text: "声母 23 个：b p m f d t n l", t0: 15.7, t1: 19.1 },
-    { kind: "read", text: "g k h j q x，zh ch sh r，z c s", t0: 19.1, t1: 23.45 },
-    { kind: "read", text: "韵母 24 个：a o e i u ü", t0: 23.45, t1: 27.05 },
-    { kind: "read", text: "ai ei ui，ao ou iu，ie üe er", t0: 27.05, t1: 34.35 },
-    { kind: "read", text: "an en in un ün，ang eng ing ong", t0: 34.35, t1: 41.7 },
-    { kind: "read", text: "整体认读 16 个：zhi chi shi ri zi ci si", t0: 41.7, t1: 54.15 },
-    { kind: "read", text: "yi wu yu，ye yue yuan，yin yun ying", t0: 54.15, t1: 62.05 },
-    /* —— 跟唱：歌唱乐句 —— */
-    { kind: "sing", text: "整体认读别拆开，一个不能漏，全都念出来", t0: 62.05, t1: 67.25 },
-    { kind: "sing", text: "小 ü 见了 j q x，擦掉眼泪笑嘻嘻", t0: 67.25, t1: 71.95 },
-    { kind: "sing", text: "i 和 ü 来相拼，去掉两点记心里", t0: 71.95, t1: 79.9 },
-    { kind: "sing", text: "一声平二声扬，三声拐弯四声降", t0: 79.9, t1: 85.7 },
-    { kind: "sing", text: "标调规则别乱套：有 a 不放过，没 a 找 o e", t0: 85.7, t1: 96.25 },
-    { kind: "sing", text: "拼音拼音全部都要看清，声母韵母整体认读", t0: 96.25, t1: 106.6 },
-    { kind: "sing", text: "一个不能少，张嘴读、动笔写", t0: 106.6, t1: 116.1 },
-    { kind: "sing", text: "我是拼音小标兵", t0: 116.1, t1: 120.25 },
-    { kind: "sing", text: "我是拼音小标兵", t0: 120.25, t1: 128.6 },
+    { kind: "lead", text: "拼音家族全到齐", t0: 1.74, t1: 5.06 },
+    { kind: "lead", text: "声母韵母别着急", t0: 5.06, t1: 8.98 },
+    { kind: "lead", text: "整体认读排整齐", t0: 8.98, t1: 12.02 },
+    { kind: "lead", text: "跟着节奏慢慢理", t0: 12.02, t1: 15.02 },
+    { kind: "read", text: "声母二十三 开头记心间", t0: 15.02, t1: 19.28 },
+    { kind: "read", text: "b p m f  d t n l", t0: 19.28, t1: 22.10 },
+    { kind: "read", text: "g k h  j q x", t0: 22.10, t1: 23.88 },
+    { kind: "read", text: "zh ch sh r  z c s", t0: 23.88, t1: 25.34 },
+    { kind: "read", text: "y和w 要分清", t0: 25.34, t1: 28.82 },
+    { kind: "read", text: "韵母二十四 紧跟在后头", t0: 28.82, t1: 31.94 },
+    { kind: "read", text: "a o e  i u ü", t0: 31.94, t1: 35.08 },
+    { kind: "read", text: "ai ei ui  ao ou iu", t0: 35.08, t1: 36.98 },
+    { kind: "read", text: "ie üe er 要记住", t0: 36.98, t1: 38.84 },
+    { kind: "read", text: "an en in un ün", t0: 38.84, t1: 40.38 },
+    { kind: "read", text: "ang eng ing ong", t0: 40.38, t1: 41.72 },
+    { kind: "read", text: "前后鼻音要分清", t0: 41.72, t1: 46.42 },
+    { kind: "read", text: "整体认读一十六", t0: 46.42, t1: 49.88 },
+    { kind: "read", text: "不用拼读直接说", t0: 49.88, t1: 53.76 },
+    { kind: "read", text: "zhi chi shi ri  zi ci si", t0: 53.76, t1: 56.06 },
+    { kind: "read", text: "yi wu yu  ye yue yuan", t0: 56.06, t1: 58.38 },
+    { kind: "read", text: "yin yun ying", t0: 58.38, t1: 60.90 },
+    { kind: "sing", text: "整体认读别拆开", t0: 60.90, t1: 63.46 },
+    { kind: "sing", text: "一个不能漏 全都念出来", t0: 63.46, t1: 67.18 },
+    { kind: "sing", text: "小ü见了j q x", t0: 67.18, t1: 69.98 },
+    { kind: "sing", text: "擦掉眼泪笑嘻嘻", t0: 69.98, t1: 73.80 },
+    { kind: "sing", text: "y 和 ü 来相拼", t0: 73.80, t1: 76.60 },
+    { kind: "sing", text: "去掉两点还念yu", t0: 76.60, t1: 80.18 },
+    { kind: "sing", text: "一声平 二声扬 三声拐弯 四声降", t0: 80.18, t1: 83.38 },
+    { kind: "sing", text: "标调规则别乱套", t0: 83.38, t1: 84.62 },
+    { kind: "sing", text: "听我给你唱一唱", t0: 84.62, t1: 86.58 },
+    { kind: "sing", text: "有a在给a戴 a不在o e戴", t0: 86.58, t1: 89.80 },
+    { kind: "sing", text: "i u一起来 谁在后面给谁戴", t0: 89.80, t1: 93.00 },
+    { kind: "sing", text: "拼音 拼音 全部都要看清", t0: 93.00, t1: 96.54 },
+    { kind: "sing", text: "声母韵母整体认读 一个不能少", t0: 96.54, t1: 99.80 },
+    { kind: "sing", text: "拼音 拼音 全部都要搞定", t0: 99.80, t1: 102.90 },
+    { kind: "sing", text: "张嘴读 动笔写", t0: 102.90, t1: 104.64 },
+    { kind: "sing", text: "我是拼音小标兵", t0: 104.64, t1: 106.00 },
+    { kind: "read", text: "b p d q", t0: 106.00, t1: 109.06 },
+    { kind: "read", text: "z zh 平 翘", t0: 109.06, t1: 112.26 },
+    { kind: "read", text: "an ang 前 后", t0: 112.26, t1: 115.06 },
+    { kind: "read", text: "ui iu ei ie", t0: 115.06, t1: 132.05 },
   ],
 };
 

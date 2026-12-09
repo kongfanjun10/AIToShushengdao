@@ -76,6 +76,10 @@
         <view class="sp-stage">
           <scroll-view
             class="sp-lyrics"
+            enhanced
+            binddragstart="startSongDrag"
+            binddragend="endSongDrag"
+            bindscroll="settleSongDrag"
             scroll-y
             scroll-top="{{songScroll}}"
             scroll-with-animation
