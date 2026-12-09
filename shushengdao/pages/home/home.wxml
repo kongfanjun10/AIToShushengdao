@@ -2,19 +2,8 @@
 <view class="page">
   <!-- 顶部导航 -->
   <view class="hd" style="padding-top:{{statusBar}}px">
-    <view class="hd-inner" style="height:{{navH}}px;padding-right:{{navRight}}px">
-      <view class="row">
-        <text class="t-18 truncate" style="max-width:250rpx">首页</text>
-      </view>
-      <view class="mini-ctrl">
-        <view class="row center" style="width:54rpx;height:54rpx" bindtap="toggleMore">
-          <view class="ico ico-more ico-34"></view>
-        </view>
-        <view class="hairline" style="height:27rpx;width:1px"></view>
-        <view class="row center" style="width:54rpx;height:54rpx" bindtap="goTop">
-          <view class="ico ico-arrow-up ico-34"></view>
-        </view>
-      </view>
+    <view class="tab-heading" style="height:{{navH}}px">
+      <text class="t-18 truncate">书声岛</text>
     </view>
   </view>
 
@@ -47,6 +36,11 @@
           <text class="t-10 bold c-primary">{{ageModeLabel}}</text>
         </view>
       </view>
+    </view>
+
+    <view class="row between">
+      <view class="about-link row" aria-role="button" bindtap="openAbout" hover-class="pressed">关于书声岛<view class="ico ico-chevron-right ico-26"></view></view>
+      <view class="page-action" aria-role="button" bindtap="toggleMore" hover-class="pressed">更多</view>
     </view>
 
     <!-- 学科分区 -->

@@ -1,5 +1,26 @@
 @import "styles/icons.wxss";
 
+.tab-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-heading-back {
+  position: absolute;
+  left: 12rpx;
+  top: 0;
+  height: 100%;
+  width: 88rpx;
+}
+
+.page-action {
+  padding: 12rpx 8rpx;
+  color: var(--primary);
+  font-size: 24rpx;
+}
+
 /* ===== 设计令牌（来自 Stitch 原型 tailwind.config） ===== */
 page {
   --primary: #0369a1;

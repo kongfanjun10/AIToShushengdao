@@ -2,23 +2,14 @@
 <view class="page">
   <!-- 顶部导航 -->
   <view class="hd {{navSolid ? 'hd-solid' : ''}}" style="padding-top:{{statusBar}}px">
-    <view class="hd-inner" style="height:{{navH}}px;padding-right:{{navRight}}px">
-      <view class="row">
-        <text class="t-18 truncate" style="max-width:250rpx">成长档案</text>
-      </view>
-      <view class="mini-ctrl">
-        <view class="row center" style="width:54rpx;height:54rpx" bindtap="toggleMore">
-          <view class="ico ico-more ico-34"></view>
-        </view>
-        <view class="hairline" style="height:27rpx;width:1px" wx:if="{{showBack}}"></view>
-        <view class="row center" style="width:54rpx;height:54rpx" bindtap="goHome" wx:if="{{showBack}}">
-          <view class="ico ico-close ico-34"></view>
-        </view>
-      </view>
+    <view class="tab-heading" style="height:{{navH}}px">
+      <view class="tab-heading-back row center" wx:if="{{showBack}}" aria-role="button" aria-label="返回" bindtap="goHome" hover-class="pressed"><view class="ico ico-chevron-left ico-42"></view></view>
+      <text class="t-18 truncate">成长档案</text>
     </view>
   </view>
 
   <view class="main" style="padding-top:{{statusBar + navH + 2}}px">
+    <view class="page-action" style="align-self:flex-end" aria-role="button" bindtap="toggleMore" hover-class="pressed">更多操作</view>
     <!-- 用户卡（置顶）：谁在学，一眼看到 -->
     <view class="card user-card shadow-soft">
       <view class="row" style="gap:13rpx">

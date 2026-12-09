@@ -1,3 +1,11 @@
+.about-link {
+  margin-left: 16rpx;
+  padding: 12rpx 8rpx;
+  color: var(--primary);
+  font-size: 24rpx;
+  white-space: nowrap;
+}
+
 .page {
   min-height: 100vh;
   padding-bottom: 240rpx;

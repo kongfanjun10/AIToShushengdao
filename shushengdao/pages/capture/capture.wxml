@@ -2,24 +2,20 @@
 <view class="page">
   <!-- 顶部导航 -->
   <view class="hd" style="padding-top:{{statusBar}}px">
-    <view class="hd-inner" style="height:{{navH}}px;padding-right:{{navRight}}px">
-      <view class="row" style="gap:8rpx">
-        <view class="back-btn" hover-class="hover-bg" bindtap="goBack" wx:if="{{showBack}}">
-          <view class="ico ico-chevron-left ico-42"></view>
-        </view>
-        <text class="t-18 truncate" style="max-width:240rpx">拍照朗读</text>
-      </view>
-      <view class="step-pill">
-        <view class="step-dot {{step === 'pick' ? 'on' : 'done'}}"></view>
-        <text class="t-10 semi {{step === 'pick' ? 'c-primary' : 'c-s'}}">1 拍摄</text>
-        <view class="step-line"></view>
-        <view class="step-dot {{step === 'review' ? 'on' : ''}}"></view>
-        <text class="t-10 semi {{step === 'review' ? 'c-primary' : 'c-t'}}">2 校对</text>
-      </view>
+    <view class="tab-heading" style="height:{{navH}}px">
+      <view class="tab-heading-back row center" wx:if="{{showBack}}" aria-role="button" aria-label="返回" bindtap="goBack" hover-class="pressed"><view class="ico ico-chevron-left ico-42"></view></view>
+      <text class="t-18 truncate">拍照朗读</text>
     </view>
   </view>
 
   <view class="main" style="padding-top:{{statusBar + navH + 2}}px">
+    <view class="step-pill">
+      <view class="step-dot {{step === 'pick' ? 'on' : 'done'}}"></view>
+      <text class="t-10 semi {{step === 'pick' ? 'c-primary' : 'c-s'}}">1 拍摄</text>
+      <view class="step-line"></view>
+      <view class="step-dot {{step === 'review' ? 'on' : ''}}"></view>
+      <text class="t-10 semi {{step === 'review' ? 'c-primary' : 'c-t'}}">2 校对</text>
+    </view>
     <!-- ============ 步骤一：拍摄与整理 ============ -->
     <block wx:if="{{step === 'pick'}}">
       <view class="tip-card shadow-soft">

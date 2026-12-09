@@ -428,6 +428,10 @@ Page({
     tab.go("vocab", "home", this);
   },
 
+  openAbout() {
+    wx.navigateTo({ url: "/pages/about/about" });
+  },
+
   goParent() {
     tab.go("parent", "home", this);
   },

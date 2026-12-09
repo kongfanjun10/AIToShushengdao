@@ -1,0 +1,26 @@
+<view class="about-nav" style="padding-top:{{statusBar}}px;padding-right:{{navRight}}px">
+  <view class="row" style="height:{{navH}}px">
+    <view class="about-back row" aria-role="button" bindtap="goBack" hover-class="hover-bg">
+      <view class="ico ico-chevron-left ico-30"></view>
+      <text>返回</text>
+    </view>
+    <text class="t-18 bold">关于书声岛</text>
+  </view>
+</view>
+<view class="article">
+  <view class="heading">关于书声岛</view>
+  <view>书声岛是面向低龄儿童的<text class="bold">多学科智能学习微信小程序</text>，以拍照朗读为核心特色，融合语文、数学、英语多场景趣味练习，依托 OCR 文字识别、AI 语音合成 TTS、语音识别 ASR 技术，把纸质书本、课本转为交互式学习素材，让孩子告别枯燥刷题，在互动中培养阅读、识字、计算与英语基础能力。</view>
+
+  <view class="heading">产品理念</view>
+  <view>我们希望把屏幕时间变成高质量学习时光，<text class="bold">不做 AI 发音打分，重在激发孩子表达与练习意愿</text>。尊重儿童学习节奏，采用 “先听后读” 模式，孩子自主把控学习进度；兼顾孩子使用趣味与家长监护管理，本地优先存储学习数据，录音仅保存在设备本地不上传云端，守护孩子隐私安全，打造家庭友好型少儿学习工具。</view>
+
+  <view class="heading">核心能力</view>
+  <view class="feature">📖 <text class="bold">语文阅读识字</text> 拍照识别纸质书籍，完成听读范读、逐句跟读录音；配套分学段汉字田字格描红、笔顺演示、笔迹回看；内置生词本，拍照快速采集生词，支持生词复习巩固；打卡勋章、奖状海报激励孩子坚持阅读。</view>
+  <view class="feature">🧮 <text class="bold">数学趣味启蒙</text> 覆盖数字认读、口算闯关、竖式计算、数字连线、迷宫、数字华容道多款益智练习；多难度档位适配不同阶段孩子，配备错题复盘、限时挑战，自动统计正确率、连对等学情数据，寓教于乐锻炼数理思维。</view>
+  <view class="feature">🔤 <text class="bold">英语基础学习</text> 完整 48 个国际音标学习，可视化口型舌位图解辅助纠正发音；主题化单词卡，支持点读、跟读自评，积累英语词汇，夯实英语入门基础。</view>
+  <view class="feature">👨‍👩‍👧 <text class="bold">家长中心成长管理</text> 家长可设置年龄模式、学习时长、语速音色；查看周报月历学情档案、能力雷达、勋章成长记录；支持导出学习报告，提供分级数据重置与备份恢复，完整掌握孩子学习成长轨迹；内置留言反馈通道，持续收集家庭真实使用建议迭代产品。</view>
+
+  <view class="heading">技术特点</view>
+  <view>小程序内置多套降级容错方案，OCR 识别、语音 TTS、语音识别均可自动切换服务通道，服务异常时不中断体验；全部学科基础字库、音标、题库本地内置，弱网环境核心功能依旧可用；适配竖屏、横屏学习场景，全页面异常捕获兜底，保障低龄孩子稳定操作使用。</view>
+  <view class="quote">书声岛，陪伴孩子开口读、动手练，让居家启蒙学习简单又有趣。</view>
+</view>

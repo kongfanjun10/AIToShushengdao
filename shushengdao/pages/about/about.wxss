@@ -1,0 +1,40 @@
+.about-nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface-white);
+}
+
+.about-back {
+  height: 100%;
+  padding: 0 24rpx;
+  margin-right: 8rpx;
+  font-size: 28rpx;
+  color: var(--primary);
+}
+
+.article {
+  margin: 24rpx;
+  padding: 32rpx;
+  background: var(--surface-white);
+  border-radius: 24rpx;
+  font-size: 30rpx;
+  line-height: 1.8;
+}
+
+.heading {
+  margin: 36rpx 0 12rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.feature + .feature {
+  margin-top: 20rpx;
+}
+
+.quote {
+  margin-top: 32rpx;
+  padding-left: 20rpx;
+  border-left: 6rpx solid var(--primary);
+  color: var(--primary);
+}
