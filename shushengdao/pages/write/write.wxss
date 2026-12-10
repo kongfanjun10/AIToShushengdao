@@ -656,16 +656,8 @@
   100% { opacity: 0; transform: translate(-72%, -64rpx) scale(1.15); }
 }
 
-/* ==================== 换字动效 ==================== */
-.swap-out { animation: cardOut 0.32s ease-in forwards; }
-.swap-in { animation: cardIn 0.46s cubic-bezier(0.22, 1, 0.36, 1); }
-@keyframes cardOut {
-  to { transform: translateX(-60rpx) scale(0.97); opacity: 0; }
-}
-@keyframes cardIn {
-  from { transform: translateX(70rpx) scale(0.97); opacity: 0; }
-  to { transform: none; opacity: 1; }
-}
+.slot-hidden { visibility: hidden; }
+.done-pressed { opacity: 0.95; }
 
 /* ==================== 横屏：左笔顺教程 + 右真实描写 ==================== */
 /* 横屏全部用 px 排版：rpx 会随屏宽（812）膨胀，直接套通用类会大三倍 */

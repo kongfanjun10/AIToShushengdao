@@ -2,6 +2,7 @@ const app = getApp();
 const store = require("../../utils/store");
 const nav = require("../../utils/nav");
 const charLib = require("../../utils/chars");
+const writeLesson = require("../../utils/writeLesson");
 const profile = require("../../utils/profile");
 const phoneticLib = require("../../utils/phonetics");
 const pinyinLib = require("../../utils/pinyinLib");
@@ -360,6 +361,9 @@ Page({
   },
 
   goWrite() {
+    const user = store.getUser();
+    const char = charLib.findChar(this.data.write.levelKey, user.writeChar);
+    writeLesson.prepare(char, user);
     wx.navigateTo({ url: "/pages/write/write?level=" + (this.data.write.levelKey || "kid") });
   },
 

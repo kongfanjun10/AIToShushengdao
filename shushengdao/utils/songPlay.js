@@ -134,7 +134,7 @@ function playAll(page, start) {
     if (started || token !== page._songToken) return;
     started = true;
     try {
-      ctx.seek(Math.max(0, from - 0.05));
+      ctx.seek(from);
     } catch (e) {
       /* ignore */
     }
@@ -144,7 +144,7 @@ function playAll(page, start) {
     if (token !== page._songToken) return;
     const t = ctx.currentTime;
     const i = songs.lineAt(song, t);
-    if (i !== lastLine && i >= 0) {
+    if (i !== lastLine && i >= start) {
       lastLine = i;
       page.setData({ songLine: i });
       view.follow(page, i);
@@ -436,4 +436,39 @@ function pickMode(page, mode) {
   page.setData({ songMode: mode });
 }
 
-module.exports = { playFrom, toggle, speakOne, stop, pickMode, GAP };
+const lyricHandlers = {
+  startSongDrag() {
+    stop(this);
+    this._dragToken = this._songToken;
+    this._dragReleased = false;
+  },
+
+  endSongDrag() {
+    this._dragReleased = true;
+    this.settleSongDrag();
+  },
+
+  settleSongDrag() {
+    const token = this._dragToken;
+    if (!this._dragReleased || token !== this._songToken || token == null) return;
+    clearTimeout(this._dragTimer);
+    this._dragTimer = setTimeout(() => {
+      const query = wx.createSelectorQuery().in(this);
+      query.select(".sp-lyrics").boundingClientRect();
+      query.selectAll(".sp-line").boundingClientRect();
+      query.exec(([box, rows]) => {
+        if (token !== this._songToken || token !== this._dragToken || !box || !rows || !rows.length) return;
+        this._dragToken = null;
+        const center = box.top + box.height / 2;
+        const idx = rows.findIndex(row => row.bottom >= center);
+        playFrom(this, idx < 0 ? rows.length - 1 : idx);
+      });
+    }, 120);
+  },
+
+  tapSongLine(e) {
+    playFrom(this, Number(e.currentTarget.dataset.idx));
+  },
+};
+
+module.exports = { lyricHandlers, playFrom, toggle, speakOne, stop, pickMode, GAP };

@@ -275,38 +275,7 @@ const PAGE_DEF = {
     songPlay.toggle(this);
   },
 
-  startSongDrag() {
-    songPlay.stop(this);
-    this._dragToken = this._songToken;
-    this._dragReleased = false;
-  },
-
-  endSongDrag() {
-    this._dragReleased = true;
-    this.settleSongDrag();
-  },
-
-  settleSongDrag() {
-    const token = this._dragToken;
-    if (!this._dragReleased || token !== this._songToken || token == null) return;
-    clearTimeout(this._dragTimer);
-    this._dragTimer = setTimeout(() => {
-      const query = wx.createSelectorQuery().in(this);
-      query.select(".sp-lyrics").boundingClientRect();
-      query.selectAll(".sp-line").boundingClientRect();
-      query.exec(([box, rows]) => {
-        if (token !== this._songToken || token !== this._dragToken || !box || !rows || !rows.length) return;
-        this._dragToken = null;
-        const center = box.top + box.height / 2;
-        const idx = rows.findIndex(row => row.bottom >= center);
-        songPlay.playFrom(this, idx < 0 ? rows.length - 1 : idx);
-      });
-    }, 120);
-  },
-
-  tapSongLine(e) {
-    songPlay.playFrom(this, Number(e.currentTarget.dataset.idx));
-  },
+  ...songPlay.lyricHandlers,
 
   stopSong() {
     songPlay.stop(this);

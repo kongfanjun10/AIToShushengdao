@@ -328,9 +328,7 @@ const PAGE_DEF = {
     songPlay.toggle(this);
   },
 
-  tapSongLine(e) {
-    songPlay.speakOne(this, Number(e.currentTarget.dataset.idx));
-  },
+  ...songPlay.lyricHandlers,
 
   stopSong() {
     songPlay.stop(this);

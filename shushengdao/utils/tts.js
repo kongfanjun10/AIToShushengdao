@@ -129,6 +129,7 @@ let currentOnError = null;
 
 function playFile(src, options) {
   const opt = options || {};
+  if (opt.shouldPlay && !opt.shouldPlay()) return;
   const ctx = getAudio();
   currentOnEnd = opt.onEnd;
   currentOnError = opt.onError;

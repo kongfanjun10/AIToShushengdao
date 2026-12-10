@@ -13,8 +13,7 @@
  * 拼音歌：真人童声拼音口诀（2 分 12 秒）。
  *   每行按《拼音歌-确认稿.lrc》起唱时间切分，末行持续到录音结束。
  * 英文歌：真人童声 ABC 字母歌（老版本结尾 "X Y Z now you see, I can say my A B C"）。
- *   整首录音唱了 4 遍，跟唱取第一遍 8.33s~30.88s（开头 8 秒是讲解口播）；
- *   第一遍 6 个乐句，每句 8 拍，按拍均匀切分（22.55s / 6）。
+ *   跟唱包含四遍，逐行起点对应《ABC歌.lrc》。
  */
 
 const PINYIN_SONG = {
@@ -75,14 +74,36 @@ const ENGLISH_SONG = {
   title: "英文歌 · ABC 字母歌",
   sub: "真人童声跟唱，26 个字母一遍过",
   audio: { src: "/pkgLearn/sounds/songs/abc_song.mp3" },
-  tip: "点「跟唱」听第一遍；点「朗读」一句一句慢慢听；点歌词里任意一句，只唱（读）那一句。",
+  tip: "点「跟唱」听整首；点「朗读」一句一句慢慢听；点一句歌词，或把歌词拖到中间，就从那句接着往下播。",
   lines: [
-    { text: "A B C D E F G", t0: 8.33, t1: 12.09 },
-    { text: "H I J K L M N", t0: 12.09, t1: 15.85 },
-    { text: "O P Q R S T U", t0: 15.85, t1: 19.61 },
-    { text: "V W X Y Z", t0: 19.61, t1: 23.37 },
-    { text: "X Y Z now you see", t0: 23.37, t1: 27.13 },
-    { text: "I can say my A B C", t0: 27.13, t1: 30.88 },
+    { text: "A B C D E F G", t0: 7.52, t1: 11.40 },
+    { text: "H I J K L M N", t0: 11.40, t1: 15.62 },
+    { text: "O P Q R S T", t0: 15.62, t1: 19.48 },
+    { text: "U V W X Y Z", t0: 19.48, t1: 23.22 },
+    { text: "X Y Z, now you see", t0: 23.22, t1: 26.90 },
+    { text: "I can say my A B C", t0: 26.90, t1: 30.28 },
+    { text: "A B C D E F G", t0: 30.28, t1: 34.52 },
+    { text: "H I J K L M N", t0: 34.52, t1: 38.36 },
+    { text: "O P Q R S T", t0: 38.36, t1: 42.14 },
+    { text: "U V W X Y Z", t0: 42.14, t1: 45.68 },
+    { text: "X Y Z, now you see", t0: 45.68, t1: 50.12 },
+    { text: "I can say my A B C", t0: 50.12, t1: 53.34 },
+    { text: "X Y Z, now you see", t0: 53.34, t1: 57.80 },
+    { text: "I can say my A B C", t0: 57.80, t1: 69.18 },
+    { text: "A B C D E F G", t0: 69.18, t1: 73.80 },
+    { text: "H I J K L M N", t0: 73.80, t1: 77.48 },
+    { text: "O P Q R S T", t0: 77.48, t1: 81.34 },
+    { text: "U V W X Y Z", t0: 81.34, t1: 85.10 },
+    { text: "X Y Z, now you see", t0: 85.10, t1: 88.80 },
+    { text: "I can say my A B C", t0: 88.80, t1: 92.54 },
+    { text: "A B C D E F G", t0: 92.54, t1: 96.20 },
+    { text: "H I J K L M N", t0: 96.20, t1: 100.54 },
+    { text: "O P Q R S T", t0: 100.54, t1: 104.46 },
+    { text: "U V W X Y Z", t0: 104.46, t1: 107.98 },
+    { text: "X Y Z, now you see", t0: 107.98, t1: 112.18 },
+    { text: "I can say my A B C", t0: 112.18, t1: 115.40 },
+    { text: "X Y Z, now you see", t0: 115.40, t1: 120.06 },
+    { text: "I can say my A B C", t0: 120.06, t1: 128.30 },
   ],
 };
 

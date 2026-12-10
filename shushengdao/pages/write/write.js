@@ -2,9 +2,13 @@ const app = getApp();
 const store = require("../../utils/store");
 const charLib = require("../../utils/chars");
 const tts = require("../../utils/tts");
+const writeLesson = require("../../utils/writeLesson");
 const nav = require("../../utils/nav");
 const strokeLib = require("../../utils/strokeData");
 const strokePlay = require("../../utils/strokePlay");
+
+const PEN_WIDTHS = [8, 12, 15];
+const DEFAULT_PEN_WIDTH = PEN_WIDTHS[1];
 
 /** 学伴宠物皮肤清单（点击宠物依次切换） */
 const PETS = [
@@ -50,14 +54,14 @@ Page({
     ghostOn: true,
     canUndo: false,
     reviewing: false,
-    penWidth: 24,
+    penWidths: PEN_WIDTHS,
+    penWidth: DEFAULT_PEN_WIDTH,
     justDone: false,
     speaking: false,
     speakingWord: "",
     /* 学伴宠物 */
     petSkin: "chick",
     petState: "idle",
-    swap: "",
   },
 
   onLoad(options) {
@@ -110,6 +114,8 @@ Page({
   },
 
   onShow() {
+    this._visible = true;
+    this.readLesson();
     this.setData({ todayCount: store.todayWritten() });
     // 从其他页面返回时画布尺寸可能变化，重新取一次节点
     if (!this._ctx) this.initCanvas();
@@ -117,17 +123,15 @@ Page({
   },
 
   onHide() {
+    this._visible = false;
     this.stopSpeak();
     this.pauseTut();
   },
 
   onUnload() {
+    this._visible = false;
     this.stopSpeak();
     this.pauseTut();
-    if (this._swapTimer) {
-      clearTimeout(this._swapTimer);
-      this._swapTimer = null;
-    }
     if (this._resizeTimer) {
       clearTimeout(this._resizeTimer);
       this._resizeTimer = null;
@@ -263,6 +267,7 @@ Page({
 
   /* ---------------- 读音 ---------------- */
   stopSpeak() {
+    this._speechId = (this._speechId || 0) + 1;
     tts.stop();
     if (this.data.speaking || this.data.speakingWord) {
       this.setData({ speaking: false, speakingWord: "" });
@@ -283,20 +288,37 @@ Page({
     this.play(word, word);
   },
 
-  play(text, word) {
+  readLesson() {
+    const { c, lesson } = this.data.char;
+    if (this._visible && lesson) this.play(c + "，" + lesson, "", true);
+  },
+
+  play(text, word, automatic = false) {
     const user = store.getUser();
-    tts.stop();
+    this.stopSpeak();
+    const id = this._speechId;
+    const current = () => this._speechId === id;
+    const finish = () => {
+      if (current()) this.setData({ speaking: false, speakingWord: "" });
+    };
     this.setData({ speaking: true, speakingWord: word || "" });
-    tts
-      .speak(text, {
+    const speak = automatic ? writeLesson.play : tts.speak;
+    speak(text, {
         rate: user.speechRate,
         voice: user.ttsVoice,
-        onEnd: () => this.setData({ speaking: false, speakingWord: "" }),
-        onError: () => this.setData({ speaking: false, speakingWord: "" }),
+        shouldPlay: current,
+        onStart: () => {
+          if (!automatic || !current()) return;
+          const level = charLib.getLevel(this.data.levelKey);
+          writeLesson.prepare(level.chars[this.data.index + 1], user);
+        },
+        onEnd: finish,
+        onError: finish,
       })
       .catch((err) => {
-        this.setData({ speaking: false, speakingWord: "" });
-        this.handleTtsError(err);
+        if (!current()) return;
+        finish();
+        if (!automatic) this.handleTtsError(err);
       });
   },
 
@@ -319,7 +341,7 @@ Page({
   /* ---------------- 学段与字 ---------------- */
   loadLevel(levelKey, index, resetInk) {
     const lv = charLib.getLevel(levelKey);
-    tts.stop();
+    this.stopSpeak();
     const map = store.writtenMap();
     const chars = lv.chars.map((c) => ({
       id: c.id,
@@ -342,6 +364,7 @@ Page({
       char: {
         c: raw.c,
         py: raw.py,
+        lesson: raw.lesson,
         words: String(raw.words || "").split("·").filter((w) => w),
       },
       doneCount: stats.done,
@@ -353,6 +376,7 @@ Page({
     store.setUser({ writeLevel: lv.key, writeChar: raw.c });
     if (resetInk !== false) this.loadTrace(raw.c);
     this.loadStrokes(raw.c);
+    if (resetInk !== false) this.readLesson();
   },
 
   pickLevel(e) {
@@ -638,7 +662,7 @@ Page({
         pts.push({ x: (flat[i] / 1000) * w, y: (flat[i + 1] / 1000) * h });
       }
       if (!pts.length) return;
-      const lw = p.w ? (p.w / 1000) * w : 24;
+      const lw = p.w ? (p.w / 1000) * w : DEFAULT_PEN_WIDTH;
       out.push({ w: Math.max(6, Math.min(60, lw)), pts: pts });
     });
     return out;
@@ -681,7 +705,7 @@ Page({
 
   onInkStart(e) {
     if (!this._ctx) return;
-    this._cur = { w: this.data.penWidth || 24, pts: [this.pointOf(e)] };
+    this._cur = { w: this.data.penWidth || DEFAULT_PEN_WIDTH, pts: [this.pointOf(e)] };
     this.drawDot(this._cur.pts[0]);
   },
 
@@ -708,7 +732,7 @@ Page({
   drawDot(p) {
     const ctx = this._ctx;
     ctx.beginPath();
-    ctx.arc(p.x, p.y, (this.data.penWidth || 24) / 2, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, (this.data.penWidth || DEFAULT_PEN_WIDTH) / 2, 0, Math.PI * 2);
     ctx.fillStyle = "#1e293b";
     ctx.fill();
   },
@@ -717,7 +741,7 @@ Page({
   strokeSegment(pts) {
     const ctx = this._ctx;
     const n = pts.length;
-    const w = this.data.penWidth || 24;
+    const w = this.data.penWidth || DEFAULT_PEN_WIDTH;
     ctx.strokeStyle = "#1e293b";
     ctx.lineWidth = w;
     ctx.beginPath();
@@ -795,10 +819,10 @@ Page({
 
   /** 横屏工具条窄，用一个按钮循环切笔粗 */
   cyclePen() {
-    const cur = this.data.penWidth || 24;
-    const next = cur >= 32 ? 16 : cur + 8;
+    const cur = this.data.penWidth || DEFAULT_PEN_WIDTH;
+    const next = PEN_WIDTHS[(PEN_WIDTHS.indexOf(cur) + 1) % PEN_WIDTHS.length];
     this.setData({ penWidth: next });
-    wx.showToast({ title: "笔粗 " + Math.round(next * 0.6), icon: "none", duration: 700 });
+    wx.showToast({ title: "笔粗 " + next + " px", icon: "none", duration: 700 });
   },
 
   /* ---------------- 学伴宠物 ---------------- */
@@ -823,31 +847,14 @@ Page({
     store.saveTrace(ch, { w: this._w, h: this._h, paths: this._paths });
     store.markWritten(ch);
     this._baseCount = this._paths.length;
-    wx.vibrateShort && wx.vibrateShort({ type: "light", fail: () => {} });
-    // 宠物庆祝 + 刷新进度
-    this.setData({ todayCount: store.todayWritten(), justDone: true, reviewing: false, petState: "cheer" });
+    this.setData({ todayCount: store.todayWritten() });
+    if (this.data.index < this.data.total - 1) {
+      this.loadLevel(this.data.levelKey, this.data.index + 1, true);
+      return;
+    }
     this.loadLevel(this.data.levelKey, this.data.index, false);
-    this.setData({ canUndo: false });
-    // 保留当前笔迹做一下「已完成」反馈，再切到下一个字
-    setTimeout(() => {
-      if (this.data.index < this.data.total - 1) {
-        // 宠物跳走，旧字滑出
-        this.setData({ swap: "out", petState: "fly" });
-        this._swapTimer = setTimeout(() => {
-          this._swapTimer = null;
-          this.loadLevel(this.data.levelKey, this.data.index + 1, true);
-          // 新字从右边滑入，宠物回到原位继续上下打量
-          this.setData({ swap: "in", petState: "idle" });
-          this._swapTimer = setTimeout(() => {
-            this._swapTimer = null;
-            this.setData({ swap: "" });
-          }, 480);
-        }, 340);
-      } else {
-        this.setData({ petState: "idle" });
-        wx.showToast({ title: "这一册的字都写完啦 🎉", icon: "none" });
-      }
-    }, 620);
+    this.setData({ canUndo: false, reviewing: false });
+    wx.showToast({ title: "这一册的字都写完啦 🎉", icon: "none" });
   },
 
   goBack() {

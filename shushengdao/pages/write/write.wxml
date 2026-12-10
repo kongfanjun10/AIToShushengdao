@@ -137,7 +137,7 @@
 
     <!-- 右：真实描写 -->
     <view class="ls-card ls-right" style="width:{{ls.rightW}}px;padding:{{ls.cardPad}}px">
-      <view class="swap-zone {{swap}}">
+      <view>
       <view class="ls-right-row">
         <view class="tian" style="width:{{ls.ink}}px;height:{{ls.ink}}px">
           <view class="tian-v"></view>
@@ -191,7 +191,7 @@
       </view>
       </view>
 
-      <view class="ls-cta" hover-class="pressed" bindtap="markDone" style="height:{{ls.ctaH}}px">
+      <view class="ls-cta" hover-class="done-pressed" bindtap="markDone" style="height:{{ls.ctaH}}px">
         <view class="ico ico-check-circle ico-27" style="color:#fff"></view>
         <text class="t-14 semi" style="color:#fff">我写好啦，下一个</text>
       </view>
@@ -241,7 +241,7 @@
     <view class="paper">
       <view class="paper-glow"></view>
 
-      <view class="swap-zone {{swap}}">
+      <view>
       <view class="row between" style="z-index:2;width:100%">
         <view class="col" style="gap:2rpx">
           <view class="row" style="gap:10rpx">
@@ -257,26 +257,18 @@
           <view class="idx-pill"><text class="t-10 semi c-primary">{{index + 1}} / {{total}}</text></view>
           <view class="pens">
             <view
-              class="pen-dot {{penWidth === 16 ? 'pen-on' : ''}}"
-              data-w="16"
+              wx:for="{{penWidths}}"
+              wx:key="*this"
+              class="pen-dot {{penWidth === item ? 'pen-on' : ''}}"
+              data-w="{{item}}"
               bindtap="setPen"
-            ><view class="pen-core" style="width:8rpx;height:8rpx"></view></view>
-            <view
-              class="pen-dot {{penWidth === 24 ? 'pen-on' : ''}}"
-              data-w="24"
-              bindtap="setPen"
-            ><view class="pen-core" style="width:14rpx;height:14rpx"></view></view>
-            <view
-              class="pen-dot {{penWidth === 32 ? 'pen-on' : ''}}"
-              data-w="32"
-              bindtap="setPen"
-            ><view class="pen-core" style="width:20rpx;height:20rpx"></view></view>
+            ><view class="pen-core" style="width:{{item}}px;height:{{item}}px"></view></view>
           </view>
         </view>
       </view>
 
       <!-- 横屏入口 -->
-      <view class="rot-tip" wx:if="{{tut.total}}" hover-class="pressed" bindtap="showRotateTip">
+      <view class="rot-tip {{tut.total ? '' : 'slot-hidden'}}" hover-class="pressed" bindtap="showRotateTip">
         <view class="ico ico-swap ico-22 c-primary"></view>
         <text class="t-10 c-primary flex1">把手机横过来 · 左边看笔顺，右边跟着写</text>
         <view class="ico ico-chevron-right ico-22 c-primary"></view>
@@ -309,7 +301,7 @@
       </view>
 
       <!-- 回看旧笔迹时的提示条 -->
-      <view class="review-row" wx:if="{{reviewing}}">
+      <view class="review-row {{reviewing ? '' : 'slot-hidden'}}">
         <view class="review-tip">
           <view class="ico ico-edit ico-22"></view>
           <text class="t-10 semi">上次写的，已保存</text>
@@ -401,7 +393,7 @@
 
   <!-- 底部主按钮 -->
   <view class="cta-bar">
-    <view class="btn-main" hover-class="pressed" bindtap="markDone">
+    <view class="btn-main" hover-class="done-pressed" bindtap="markDone">
       <view class="ico ico-check-circle ico-34" style="color:#fff"></view>
       <text class="t-14 semi" style="color:#fff">我写好啦，下一个</text>
     </view>
